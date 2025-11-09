@@ -1,0 +1,258 @@
+   .spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ==================== Loader Container ==================== */
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* ==================== Hotel Building Loader ==================== */
+        .hotel-loader {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .hotel-building {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(135deg, #d4a574 0%, #c08d5a 100%);
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.3);
+            animation: buildingPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buildingPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        .hotel-building::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 25px solid #d4a574;
+            animation: roofShine 2s ease-in-out infinite;
+        }
+
+        @keyframes roofShine {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hotel-windows {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 15px 10px;
+        }
+
+        .window {
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 2px;
+            animation: windowLight 1.5s ease-in-out infinite;
+        }
+
+        .window:nth-child(1) { animation-delay: 0s; }
+        .window:nth-child(2) { animation-delay: 0.2s; }
+        .window:nth-child(3) { animation-delay: 0.4s; }
+        .window:nth-child(4) { animation-delay: 0.6s; }
+        .window:nth-child(5) { animation-delay: 0.8s; }
+        .window:nth-child(6) { animation-delay: 1s; }
+        .window:nth-child(7) { animation-delay: 0.3s; }
+        .window:nth-child(8) { animation-delay: 0.5s; }
+        .window:nth-child(9) { animation-delay: 0.7s; }
+
+        @keyframes windowLight {
+            0%, 100% { 
+                background: rgba(255, 255, 255, 0.9);
+                box-shadow: 0 0 0 rgba(255, 223, 0, 0);
+            }
+            50% { 
+                background: rgba(255, 223, 0, 1);
+                box-shadow: 0 0 10px rgba(255, 223, 0, 0.8);
+            }
+        }
+
+        .hotel-door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 4px 4px 0 0;
+            border: 2px solid rgba(192, 141, 90, 0.5);
+        }
+
+        /* ==================== Circular Progress ==================== */
+        .circular-progress {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring {
+            fill: none;
+            stroke: #e0e0e0;
+            stroke-width: 8;
+        }
+
+        .progress-ring-active {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 408;
+            stroke-dashoffset: 408;
+            animation: progressRing 2s ease-in-out infinite;
+        }
+
+        @keyframes progressRing {
+            0% { stroke-dashoffset: 408; }
+            50% { stroke-dashoffset: 102; }
+            100% { stroke-dashoffset: 408; }
+        }
+
+        /* ==================== Dots Loader ==================== */
+        .dots-loader {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4a574, #c08d5a);
+            animation: dotBounce 1.4s ease-in-out infinite;
+        }
+
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { 
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% { 
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* ==================== Loading Text ==================== */
+        .loading-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .loading-text-animated {
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .loading-text-animated::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+
+        /* ==================== Demo Controls ==================== */
+        .demo-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .demo-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #d4a574, #c08d5a);
+            color: white;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .demo-btn.active {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+
+        /* ==================== Loader Variations ==================== */
+        .loader-variation-1 {
+            display: none;
+        }
+
+        .loader-variation-2 {
+            display: none;
+        }
+
+        .loader-variation-3 {
+            display: none;
+        }

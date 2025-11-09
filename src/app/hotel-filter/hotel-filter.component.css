@@ -1,0 +1,334 @@
+/* ==================== Filter Section ==================== */
+section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 30px;
+  align-items: end;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Filter Groups ==================== */
+.price,
+.type {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==================== Labels ==================== */
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* ==================== Range Slider ==================== */
+.range {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, #d4a574 0%, #d4a574 var(--value, 0%), #e0e0e0 var(--value, 0%), #e0e0e0 100%);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.range:hover {
+  background: linear-gradient(to right, #c08d5a 0%, #c08d5a var(--value, 0%), #d0d0d0 var(--value, 0%), #d0d0d0 100%);
+}
+
+/* Chrome, Safari, Opera */
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #d4a574, #c08d5a);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(212, 165, 116, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.6);
+}
+
+.range::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+/* Firefox */
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #d4a574, #c08d5a);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(212, 165, 116, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.range::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.6);
+}
+
+/* ==================== Price Display ==================== */
+.price p {
+  font-size: 18px;
+  font-weight: 700;
+  color: #d4a574;
+  margin: 8px 0 0 0;
+  padding: 8px 16px;
+  background: rgba(212, 165, 116, 0.1);
+  border-radius: 8px;
+  text-align: center;
+  border: 2px solid rgba(212, 165, 116, 0.2);
+  transition: all 0.3s ease;
+}
+
+.price p:hover {
+  background: rgba(212, 165, 116, 0.15);
+  border-color: rgba(212, 165, 116, 0.3);
+}
+
+/* ==================== Select Dropdown ==================== */
+select {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #2c3e50;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23d4a574' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 45px;
+}
+
+select:hover {
+  border-color: #d4a574;
+  box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.1);
+}
+
+select:focus {
+  border-color: #d4a574;
+  box-shadow: 0 0 0 4px rgba(212, 165, 116, 0.15);
+}
+
+select option {
+  padding: 12px;
+  background: #fff;
+  color: #2c3e50;
+}
+
+select option:disabled {
+  color: #95a5a6;
+}
+
+select option:hover {
+  background: rgba(212, 165, 116, 0.1);
+}
+
+/* ==================== Buttons ==================== */
+.buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.buttons button {
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Apply Filter Button */
+.buttons button:first-child {
+  background: linear-gradient(135deg, #d4a574 0%, #c08d5a 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+}
+
+.buttons button:first-child::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.buttons button:first-child:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.buttons button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(212, 165, 116, 0.4);
+  background: linear-gradient(135deg, #c08d5a 0%, #d4a574 100%);
+}
+
+.buttons button:first-child:active {
+  transform: translateY(0);
+}
+
+/* Reset Button */
+.buttons button:last-child {
+  background: #fff;
+  color: #7f8c8d;
+  border: 2px solid #e0e0e0;
+  box-shadow: none;
+}
+
+.buttons button:last-child:hover {
+  background: #f8f9fa;
+  border-color: #d4a574;
+  color: #d4a574;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.buttons button:last-child:active {
+  transform: translateY(0);
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 1024px) {
+  section {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .buttons {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px 15px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .buttons button {
+    width: 100%;
+    padding: 16px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 20px 15px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  select {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .price p {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+
+  .buttons button {
+    padding: 14px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ==================== Dark Mode Support (Optional) ==================== */
+@media (prefers-color-scheme: dark) {
+  section {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  }
+
+  label {
+    color: #ecf0f1;
+  }
+
+  select {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #4a5f7f;
+  }
+
+  select option {
+    background: #34495e;
+    color: #ecf0f1;
+  }
+
+  .range {
+    background: linear-gradient(to right, #d4a574 0%, #d4a574 var(--value, 0%), #4a5f7f var(--value, 0%), #4a5f7f 100%);
+  }
+
+  .price p {
+    background: rgba(212, 165, 116, 0.15);
+    border-color: rgba(212, 165, 116, 0.3);
+    color: #d4a574;
+  }
+
+  .buttons button:last-child {
+    background: #34495e;
+    color: #95a5a6;
+    border-color: #4a5f7f;
+  }
+}
